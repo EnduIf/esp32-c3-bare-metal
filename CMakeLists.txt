@@ -4,8 +4,14 @@ project(ESP32C3 C ASM)
 # ESP-IDF Toolchain Flags überschreiben - nano.specs für stdio
 set(CMAKE_EXE_LINKER_FLAGS "-march=rv32imc_zicsr_zifencei --specs=nano.specs" CACHE STRING "Linker Flags" FORCE)
 
+# Add HAL subdirectory (creates 'hal' library)
+add_subdirectory(hal)
+
 # Das Binary definieren
 add_executable(firmware.elf main.c syscalls.c stdio_usb.c startup_data.c)
+
+# Link HAL library
+target_link_libraries(firmware.elf PRIVATE hal)
 
 # Dein Linker-Skript einbinden + Map-File generieren
 target_link_options(firmware.elf PRIVATE

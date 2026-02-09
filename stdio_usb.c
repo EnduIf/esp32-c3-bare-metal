@@ -6,29 +6,42 @@
 #include <stdint.h>
 #include <sys/reent.h>
 
-#define USB_SERIAL_JTAG_FIFO_REG 0x60043000
-#define USB_SERIAL_JTAG_CONF_REG 0x60043004
+// ESP-IDF HAL Headers
+#include "hal/usb_serial_jtag_hal.h"
+#include "hal/usb_serial_jtag_ll.h"
+#include "hal/usb_serial_jtag_types.h"
+
+// USB-Serial-JTAG HAL Context
+static usb_serial_jtag_hal_context_t usb_hal_context;
 
 // ============================================================================
 // USB-Serial-JTAG Write - GEMEINSAME Funktion für alles!
 // ============================================================================
 static int usb_write_bytes(const char *buf, int len) {
-    volatile uint32_t *usb_fifo = (volatile uint32_t*)USB_SERIAL_JTAG_FIFO_REG;
-    volatile uint32_t *usb_conf = (volatile uint32_t*)USB_SERIAL_JTAG_CONF_REG;
+    if (len == 0) return 0;
 
-    // Schreibe in kleineren Chunks mit Flush (64 Byte FIFO!)
-    for (int i = 0; i < len; i++) {
-        *usb_fifo = (uint32_t)buf[i];
+    const int CHUNK_SIZE = 64;
+    int written = 0;
 
-        // Alle 16 Bytes oder am Ende: Flush
-        if ((i % 16 == 15) || (i == len - 1)) {
-            *usb_conf = 0x01;
-            // Kurz warten damit USB sendet
-            for (volatile int j = 0; j < 1000; j++);
+    for (int chunk_start = 0; chunk_start < len; chunk_start += CHUNK_SIZE) {
+        int chunk_end = chunk_start + CHUNK_SIZE;
+        if (chunk_end > len) {
+            chunk_end = len;
         }
+        int chunk_len = chunk_end - chunk_start;
+
+        // Note: In ESP-IDF v5.4, USJ HAL expects use of LL functions for I/O.
+        // We use the hardware instance from our HAL context.
+        usb_serial_jtag_ll_write_txfifo((const uint8_t*)(buf + chunk_start), chunk_len);
+        usb_serial_jtag_ll_txfifo_flush();
+
+        written += chunk_len;
+
+        // Kleine Pause
+        for (volatile int i = 0; i < 1000; i++);
     }
 
-    return len;
+    return written;
 }
 
 // USB write Wrapper für FILE* (wird von printf genutzt)
@@ -71,6 +84,9 @@ int usb_write_bytes_public(const char *buf, int len) {
 void stdio_usb_init(void) {
     extern int _write(int fd, char *ptr, int len);
 
+    // USB HAL initialisieren
+    usb_serial_jtag_hal_init(&usb_hal_context);
+
     // *** DER TRICK: _impure_ptr auf unseren _reent setzen! ***
     _impure_ptr = &__my_reent;
 
@@ -104,9 +120,4 @@ void stdio_usb_init(void) {
     __my_reent._stdin = &__stdin_file;
     __my_reent._stdout = &__stdout_file;
     __my_reent._stderr = &__stderr_file;
-
-    // Debug: Check
-    char debug[100];
-    int len = sprintf(debug, "DEBUG: _impure_ptr=%p stdout=%p\n", (void*)_impure_ptr, (void*)stdout);
-    _write(1, debug, len);
 }
