@@ -52,7 +52,34 @@ build cmake_object_order_depends_target_firmware.elf: phony || .
 build CMakeFiles/firmware.elf.dir/main.c.obj: C_COMPILER__firmware.2eelf_unscanned_Debug F$:/Workspace/ESP32-C3$ Min/main.c || cmake_object_order_depends_target_firmware.elf
   CONFIG = Debug
   DEP_FILE = CMakeFiles\firmware.elf.dir\main.c.obj.d
-  FLAGS = -march=rv32imc -mabi=ilp32 -nostartfiles -nostdlib -g -fdiagnostics-color=always
+  FLAGS = -march=rv32imc_zicsr_zifencei  -g -fdiagnostics-color=always
+  OBJECT_DIR = CMakeFiles\firmware.elf.dir
+  OBJECT_FILE_DIR = CMakeFiles\firmware.elf.dir
+  TARGET_COMPILE_PDB = CMakeFiles\firmware.elf.dir\
+  TARGET_PDB = firmware.elf.pdb
+
+build CMakeFiles/firmware.elf.dir/syscalls.c.obj: C_COMPILER__firmware.2eelf_unscanned_Debug F$:/Workspace/ESP32-C3$ Min/syscalls.c || cmake_object_order_depends_target_firmware.elf
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles\firmware.elf.dir\syscalls.c.obj.d
+  FLAGS = -march=rv32imc_zicsr_zifencei  -g -fdiagnostics-color=always
+  OBJECT_DIR = CMakeFiles\firmware.elf.dir
+  OBJECT_FILE_DIR = CMakeFiles\firmware.elf.dir
+  TARGET_COMPILE_PDB = CMakeFiles\firmware.elf.dir\
+  TARGET_PDB = firmware.elf.pdb
+
+build CMakeFiles/firmware.elf.dir/stdio_usb.c.obj: C_COMPILER__firmware.2eelf_unscanned_Debug F$:/Workspace/ESP32-C3$ Min/stdio_usb.c || cmake_object_order_depends_target_firmware.elf
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles\firmware.elf.dir\stdio_usb.c.obj.d
+  FLAGS = -march=rv32imc_zicsr_zifencei  -g -fdiagnostics-color=always
+  OBJECT_DIR = CMakeFiles\firmware.elf.dir
+  OBJECT_FILE_DIR = CMakeFiles\firmware.elf.dir
+  TARGET_COMPILE_PDB = CMakeFiles\firmware.elf.dir\
+  TARGET_PDB = firmware.elf.pdb
+
+build CMakeFiles/firmware.elf.dir/startup_data.c.obj: C_COMPILER__firmware.2eelf_unscanned_Debug F$:/Workspace/ESP32-C3$ Min/startup_data.c || cmake_object_order_depends_target_firmware.elf
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles\firmware.elf.dir\startup_data.c.obj.d
+  FLAGS = -march=rv32imc_zicsr_zifencei  -g -fdiagnostics-color=always
   OBJECT_DIR = CMakeFiles\firmware.elf.dir
   OBJECT_FILE_DIR = CMakeFiles\firmware.elf.dir
   TARGET_COMPILE_PDB = CMakeFiles\firmware.elf.dir\
@@ -66,12 +93,12 @@ build CMakeFiles/firmware.elf.dir/main.c.obj: C_COMPILER__firmware.2eelf_unscann
 #############################################
 # Link the executable firmware.elf
 
-build firmware.elf: C_EXECUTABLE_LINKER__firmware.2eelf_Debug CMakeFiles/firmware.elf.dir/main.c.obj
+build firmware.elf: C_EXECUTABLE_LINKER__firmware.2eelf_Debug CMakeFiles/firmware.elf.dir/main.c.obj CMakeFiles/firmware.elf.dir/syscalls.c.obj CMakeFiles/firmware.elf.dir/stdio_usb.c.obj CMakeFiles/firmware.elf.dir/startup_data.c.obj
   CONFIG = Debug
-  FLAGS = -march=rv32imc -mabi=ilp32 -nostartfiles -nostdlib -g
-  LINK_FLAGS = -nostartfiles -march=rv32imc_zicsr_zifencei --specs=nosys.specs  "-TF:/Workspace/ESP32-C3 Min/link.ld"
+  FLAGS = -march=rv32imc_zicsr_zifencei  -g
+  LINK_FLAGS = -march=rv32imc_zicsr_zifencei --specs=nano.specs "-TF:/Workspace/ESP32-C3 Min/link.ld" -Wl,-Map=firmware.map
   OBJECT_DIR = CMakeFiles\firmware.elf.dir
-  POST_BUILD = cd .
+  POST_BUILD = C:\WINDOWS\system32\cmd.exe /C "cd /D "F:\Workspace\ESP32-C3 Min\cmake-build-debug" && F:\Espressif\tools\riscv32-esp-elf\esp-14.2.0_20251107\riscv32-esp-elf\bin\riscv32-esp-elf-objcopy.exe -O binary firmware.elf firmware.bin"
   PRE_LINK = cd .
   TARGET_COMPILE_PDB = CMakeFiles\firmware.elf.dir\
   TARGET_FILE = firmware.elf

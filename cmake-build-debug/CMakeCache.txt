@@ -79,8 +79,8 @@ CMAKE_C_FLAGS_RELWITHDEBINFO:STRING=-O2 -g -DNDEBUG
 //Path to a program.
 CMAKE_DLLTOOL:FILEPATH=C:/Users/endu2/AppData/Local/Programs/CLion/bin/mingw/bin/dlltool.exe
 
-//Linker Base Flags
-CMAKE_EXE_LINKER_FLAGS:STRING='-nostartfiles -march=rv32imc_zicsr_zifencei --specs=nosys.specs '
+//Linker Flags
+CMAKE_EXE_LINKER_FLAGS:STRING=-march=rv32imc_zicsr_zifencei --specs=nano.specs
 
 //Flags used by the linker during DEBUG builds.
 CMAKE_EXE_LINKER_FLAGS_DEBUG:STRING=

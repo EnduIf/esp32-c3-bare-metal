@@ -1,8 +1,26 @@
 [
 {
   "directory": "F:/Workspace/ESP32-C3 Min/cmake-build-debug",
-  "command": "F:\\Espressif\\tools\\riscv32-esp-elf\\esp-14.2.0_20251107\\riscv32-esp-elf\\bin\\riscv32-esp-elf-gcc.exe -march=rv32imc -mabi=ilp32 -nostartfiles -nostdlib -g -fdiagnostics-color=always -o CMakeFiles\\firmware.elf.dir\\main.c.obj -c \"F:\\Workspace\\ESP32-C3 Min\\main.c\"",
+  "command": "F:\\Espressif\\tools\\riscv32-esp-elf\\esp-14.2.0_20251107\\riscv32-esp-elf\\bin\\riscv32-esp-elf-gcc.exe -march=rv32imc_zicsr_zifencei  -g -fdiagnostics-color=always -o CMakeFiles\\firmware.elf.dir\\main.c.obj -c \"F:\\Workspace\\ESP32-C3 Min\\main.c\"",
   "file": "F:/Workspace/ESP32-C3 Min/main.c",
   "output": "F:/Workspace/ESP32-C3 Min/cmake-build-debug/CMakeFiles/firmware.elf.dir/main.c.obj"
+},
+{
+  "directory": "F:/Workspace/ESP32-C3 Min/cmake-build-debug",
+  "command": "F:\\Espressif\\tools\\riscv32-esp-elf\\esp-14.2.0_20251107\\riscv32-esp-elf\\bin\\riscv32-esp-elf-gcc.exe -march=rv32imc_zicsr_zifencei  -g -fdiagnostics-color=always -o CMakeFiles\\firmware.elf.dir\\syscalls.c.obj -c \"F:\\Workspace\\ESP32-C3 Min\\syscalls.c\"",
+  "file": "F:/Workspace/ESP32-C3 Min/syscalls.c",
+  "output": "F:/Workspace/ESP32-C3 Min/cmake-build-debug/CMakeFiles/firmware.elf.dir/syscalls.c.obj"
+},
+{
+  "directory": "F:/Workspace/ESP32-C3 Min/cmake-build-debug",
+  "command": "F:\\Espressif\\tools\\riscv32-esp-elf\\esp-14.2.0_20251107\\riscv32-esp-elf\\bin\\riscv32-esp-elf-gcc.exe -march=rv32imc_zicsr_zifencei  -g -fdiagnostics-color=always -o CMakeFiles\\firmware.elf.dir\\stdio_usb.c.obj -c \"F:\\Workspace\\ESP32-C3 Min\\stdio_usb.c\"",
+  "file": "F:/Workspace/ESP32-C3 Min/stdio_usb.c",
+  "output": "F:/Workspace/ESP32-C3 Min/cmake-build-debug/CMakeFiles/firmware.elf.dir/stdio_usb.c.obj"
+},
+{
+  "directory": "F:/Workspace/ESP32-C3 Min/cmake-build-debug",
+  "command": "F:\\Espressif\\tools\\riscv32-esp-elf\\esp-14.2.0_20251107\\riscv32-esp-elf\\bin\\riscv32-esp-elf-gcc.exe -march=rv32imc_zicsr_zifencei  -g -fdiagnostics-color=always -o CMakeFiles\\firmware.elf.dir\\startup_data.c.obj -c \"F:\\Workspace\\ESP32-C3 Min\\startup_data.c\"",
+  "file": "F:/Workspace/ESP32-C3 Min/startup_data.c",
+  "output": "F:/Workspace/ESP32-C3 Min/cmake-build-debug/CMakeFiles/firmware.elf.dir/startup_data.c.obj"
 }
 ]

@@ -1,4 +1,14 @@
 #include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>     // für write()
+
+// stdio initialisieren (stdio_usb.c)
+extern void stdio_usb_init(void);
+
+// TEST: Globale Variable mit Startwert (liegt in .data!)
+int test_data = 0x12345678;
+const int test_rodata = 0xABCDEF00;  // Zum Vergleich (liegt in .rodata)
 
 #define USB_SERIAL_JTAG_FIFO_REG      0x60043000
 #define USB_SERIAL_JTAG_CONF_REG      0x60043004
@@ -15,14 +25,27 @@
 #define GPIO_OUT_REG  (*(volatile uint32_t *)(GPIO_BASE + 0x0004))
 #define GPIO_ENABLE_REG  (*(volatile uint32_t *)(GPIO_BASE + 0x0020))
 
-void app_main() {
-    __asm__ volatile ("la sp, _stack_top");
-
+int main(void) {
+    // Watchdog deaktivieren
     *((volatile uint32_t*)0x6001F064) = 0x50D83AA1;
     *((volatile uint32_t*)0x6001F048) = 0;
     *((volatile uint32_t*)0x600080B0) = 0x50D83AA1;
     *((volatile uint32_t*)0x60008098) = 0;
 
+    *((volatile uint32_t*)0x60043004) = 0x01;  // Flush/Enable
+    for(volatile int i = 0; i < 100000; i++) {}
+
+    stdio_usb_init();
+
+    // TEST: Wurde .data kopiert?
+    printf("=== .data Copy Test ===\n");
+    printf("test_data   = 0x%08X (expected: 0x12345678)\n", test_data);
+    printf("test_rodata = 0x%08X (expected: 0xABCDEF00)\n", test_rodata);
+    if (test_data == 0x12345678) {
+        printf("SUCCESS: .data was copied!\n\n");
+    } else {
+        printf("FAILURE: .data was NOT copied! (got 0x%08X)\n\n", test_data);
+    }
 
     // MCU_SEL [14:12] = 1 (GPIO function)
     IO_MUX_GPIO7_REG &= ~(0b111 << 12);
@@ -36,27 +59,13 @@ void app_main() {
     GPIO_FUNC7_OUT_SEL_CFG_REG = 0x80;
     GPIO_OUT_REG |= 0x1 << 7;
 
-
-    volatile uint32_t* usb_fifo = (volatile uint32_t*)USB_SERIAL_JTAG_FIFO_REG;
-    volatile uint32_t* usb_conf = (volatile uint32_t*)USB_SERIAL_JTAG_CONF_REG;
-
     while(1) {
         GPIO_OUT_REG |= (0x1 << 7);   // LED an
-        for(volatile int i = 0; i < 400000; i++) {}
+        for(volatile int i = 0; i < 2000000; i++) {}
+
+        printf("Matzi\n");
 
         GPIO_OUT_REG &= ~(0x1 << 7);  // LED aus
-        for(volatile int i = 0; i < 400000; i++) {}
-
-        *usb_fifo = 'M';
-        *usb_fifo = 'A';
-        *usb_fifo = 'T';
-        *usb_fifo = 'Z';
-        *usb_fifo = 'I';
-        *usb_fifo = '!';
-        *usb_fifo = '\n';
-
-        *usb_conf = 0x01;
-
-        for(volatile int i = 0; i < 4000000; i++);
+        for(volatile int i = 0; i < 2000000; i++);
     }
 }

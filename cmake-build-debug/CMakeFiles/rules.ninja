@@ -26,7 +26,7 @@ rule C_COMPILER__firmware.2eelf_unscanned_Debug
 
 rule C_EXECUTABLE_LINKER__firmware.2eelf_Debug
   command = C:\WINDOWS\system32\cmd.exe /C "$PRE_LINK && F:\Espressif\tools\riscv32-esp-elf\esp-14.2.0_20251107\riscv32-esp-elf\bin\riscv32-esp-elf-gcc.exe $FLAGS $LINK_FLAGS $in -o $TARGET_FILE $LINK_PATH $LINK_LIBRARIES && $POST_BUILD"
-  description = Linking C executable $TARGET_FILE
+  description = Linking C executable $TARGET_FILE; Creating binary firmware.bin for flashing
   restat = $RESTAT
 
 
