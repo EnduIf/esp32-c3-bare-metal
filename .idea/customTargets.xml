@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CLionExternalBuildManager">
+    <target id="155adb50-c8a0-4f80-b0be-15e85b8e19ce" name="ESP32-C3" defaultType="TOOL">
+      <configuration id="c6c44395-81a5-4085-a326-24f3d9037495" name="ESP32-C3" toolchainName="ESP-IDF" />
+    </target>
+  </component>
+</project>

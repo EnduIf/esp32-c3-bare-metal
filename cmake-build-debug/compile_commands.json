@@ -1,0 +1,8 @@
+[
+{
+  "directory": "F:/Workspace/ESP32-C3 Min/cmake-build-debug",
+  "command": "F:\\Espressif\\tools\\riscv32-esp-elf\\esp-14.2.0_20251107\\riscv32-esp-elf\\bin\\riscv32-esp-elf-gcc.exe -march=rv32imc -mabi=ilp32 -nostartfiles -nostdlib -g -fdiagnostics-color=always -o CMakeFiles\\firmware.elf.dir\\main.c.obj -c \"F:\\Workspace\\ESP32-C3 Min\\main.c\"",
+  "file": "F:/Workspace/ESP32-C3 Min/main.c",
+  "output": "F:/Workspace/ESP32-C3 Min/cmake-build-debug/CMakeFiles/firmware.elf.dir/main.c.obj"
+}
+]

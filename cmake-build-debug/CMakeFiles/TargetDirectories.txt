@@ -1,0 +1,3 @@
+F:/Workspace/ESP32-C3 Min/cmake-build-debug/CMakeFiles/firmware.elf.dir
+F:/Workspace/ESP32-C3 Min/cmake-build-debug/CMakeFiles/edit_cache.dir
+F:/Workspace/ESP32-C3 Min/cmake-build-debug/CMakeFiles/rebuild_cache.dir

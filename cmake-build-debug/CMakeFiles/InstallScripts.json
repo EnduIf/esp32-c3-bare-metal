@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"F:/Workspace/ESP32-C3 Min/cmake-build-debug/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
