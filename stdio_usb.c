@@ -11,9 +11,6 @@
 #include "hal/usb_serial_jtag_ll.h"
 #include "hal/usb_serial_jtag_types.h"
 
-// USB-Serial-JTAG HAL Context
-static usb_serial_jtag_hal_context_t usb_hal_context;
-
 // ============================================================================
 // USB-Serial-JTAG Write - GEMEINSAME Funktion für alles!
 // ============================================================================
@@ -85,6 +82,7 @@ void stdio_usb_init(void) {
     extern int _write(int fd, char *ptr, int len);
 
     // USB HAL initialisieren
+    usb_serial_jtag_hal_context_t usb_hal_context;
     usb_serial_jtag_hal_init(&usb_hal_context);
 
     // *** DER TRICK: _impure_ptr auf unseren _reent setzen! ***
